@@ -1,0 +1,33 @@
+<div class="filters">
+  <!-- Search -->
+  <input type="text" placeholder="Search tasks..." [(ngModel)]="searchKeyword" (input)="applyFilters()" />
+
+  <!-- User filter -->
+  <select [(ngModel)]="selectedUser" (change)="applyFilters()">
+    <option value="">All Users</option>
+    <option *ngFor="let user of users" [value]="user">{{ user }}</option>
+  </select>
+
+  <!-- Status filter -->
+  <select [(ngModel)]="selectedStatus" (change)="applyFilters()">
+    <option value="">All Statuses</option>
+    <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+  </select>
+
+  <!-- Project filter -->
+  <select [(ngModel)]="selectedProject" (change)="applyFilters()">
+    <option value="">All Projects</option>
+    <option *ngFor="let project of projects" [value]="project">{{ project }}</option>
+  </select>
+</div>
+<!-- Task-card -->
+<div class="task-list">
+  <app-task-card *ngFor="let task of paginatedTasks" [task]="task"></app-task-card>
+</div>
+
+<!-- Pagination -->
+<div class="pagination">
+  <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">Prev</button>
+  <span>Page {{currentPage}} of {{totalPages}}</span>
+  <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">Next</button>
+</div>

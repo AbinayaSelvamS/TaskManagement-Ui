@@ -1,0 +1,75 @@
+/* Overall container */
+.dashboard-container {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Header */
+.dashboard-container h2 {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* Pie chart styling */
+ngx-charts-pie-chart {
+  display: block;
+  margin: 0 auto;
+  padding: 50px;
+  padding-left: 40%;
+}
+
+/* Status section styling */
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* Individual status card */
+.status p {
+  /* background-color: #ffffff; */
+  padding: 15px 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  font-size: 1.2rem;
+  color:black;
+  min-width: 150px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  
+}
+
+
+.status p:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+.completed{
+    background-color: #01bd01;
+}
+.pending{
+    background-color: #f5b846;
+}
+.overdue{
+    background-color: #ff0000;
+}
+.total
+{
+    background-color: #67def3;
+}
+/* Responsive for smaller screens */
+@media (max-width: 768px) {
+  .status {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .status p {
+    min-width: 80%;
+  }
+}

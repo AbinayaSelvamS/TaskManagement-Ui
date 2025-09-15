@@ -1,0 +1,23 @@
+
+<h2>Dashboard</h2>
+
+
+<!-- <h2>Dashboard</h2> -->
+
+<div class="status">
+  <p class="total">Total Tasks: {{ taskStats[0]?.value }}</p>
+  <p class="completed">Completed Tasks:  {{ taskStats[1]?.value }} </p>
+  <p class="pending">Pending Task:  {{ taskStats[2]?.value }}</p>
+  <p class="overdue">Overdue Tasks:  {{ taskStats[3]?.value }}</p>
+</div>
+<ngx-charts-pie-chart
+  [results]="taskStats"
+  [legend]="true"
+  [labels]="true"
+  [doughnut]="true"
+  [gradient]="true"
+  [animations]="true"
+  [explodeSlices]="false"
+  [view]="[600,500]">
+</ngx-charts-pie-chart>
+

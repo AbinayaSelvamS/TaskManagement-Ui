@@ -1,0 +1,11 @@
+button{
+  font-weight: bold;
+  color: rgb(2, 2, 2);          /* text color */
+  margin: 0 10px;        /* spacing between buttons */
+  border-radius: 8px;    /* rounded corners */
+  transition: 0.3s;  
+
+}
+button:hover{
+     background-color: rgba(255, 255, 255, 0.2); 
+}
